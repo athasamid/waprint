@@ -25,7 +25,7 @@ class SetupWizard {
 
     async createDirectories() {
         console.log('📁 Membuat direktori yang diperlukan...');
-        
+
         if (!fs.existsSync(this.tempDir)) {
             fs.mkdirSync(this.tempDir, { recursive: true });
             console.log('✅ Direktori temp dibuat');
@@ -44,15 +44,15 @@ class SetupWizard {
         const defaultConfig = {
             printSettings: {
                 allowedFormats: ['.pdf', '.doc', '.docx', '.jpg', '.jpeg', '.png', '.txt'],
-                maxFileSize: 10485760, 
+                maxFileSize: 10485760,
                 printerName: 'default',
                 defaultCopies: 1,
-                allowedUsers: [], 
+                allowedUsers: [],
                 autoCleanup: true,
-                cleanupInterval: 1800000 
+                cleanupInterval: 1800000
             },
             bot: {
-                adminNumbers: [], 
+                adminNumbers: [],
                 enableLogging: true,
                 responseLanguage: 'id'
             },
@@ -73,7 +73,7 @@ class SetupWizard {
 
         return new Promise((resolve) => {
             let command;
-            
+
             if (process.platform === 'win32') {
                 command = 'wmic printer get name';
             } else if (process.platform === 'darwin') {
@@ -124,5 +124,4 @@ class SetupWizard {
     }
 }
 
-const setup = new SetupWizard();
-setup.run();
+module.exports = SetupWizard

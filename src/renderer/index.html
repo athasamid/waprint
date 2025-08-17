@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>WaPrint Desktop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md flex flex-col">
+        <div class="px-6 py-4 text-xl font-bold text-blue-600 border-b">⚙️ Menu</div>
+        <nav class="flex-1 p-4 space-y-2">
+            <button class="w-full text-left px-3 py-2 rounded hover:bg-blue-100" id="menu-config">🗂️ Config</button>
+            <button class="w-full text-left px-3 py-2 rounded hover:bg-blue-100" id="menu-printer">🖨️ Printer
+                Status</button>
+            <button class="w-full text-left px-3 py-2 rounded hover:bg-blue-100" id="menu-wa">📱 Bot WA</button>
+            <button class="w-full text-left px-3 py-2 rounded hover:bg-blue-100" id="menu-tele">🤖 Bot Tele</button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 overflow-y-auto" id="main-page">
+
+        <!-- Queue Print -->
+        <section class="mb-6">
+            <h2 class="text-xl font-semibold mb-3">📄 Print Queue</h2>
+            <table class="w-full text-sm border rounded-lg overflow-hidden">
+                <thead class="bg-gray-200 text-gray-700">
+                    <tr>
+                        <th class="p-2 text-left">Nomor/Nama</th>
+                        <th class="p-2 text-left">Bot Channel</th>
+                        <th class="p-2 text-left">File</th>
+                        <th class="p-2 text-left">Page Count</th>
+                        <th class="p-2 text-left">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="queue-list" class="divide-y divide-gray-200 bg-white">
+                    <tr>
+                        <td class="p-2">Udin</td>
+                        <td class="p-2">Whatsapp</td>
+                        <td class="p-2">Invoice123.pdf</td>
+                        <td class="p-2">3</td>
+                        <td class="p-2 text-green-600">Pending</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Printer Online -->
+        <section class="mb-6">
+            <h2 class="text-xl font-semibold mb-3">🖨️ Printers Online</h2>
+            <ul id="printer-list" class="grid grid-cols-2 gap-3">
+                <li class="p-3 rounded-lg border bg-white shadow-sm">
+                    <div class="font-medium">HP LaserJet 1020</div>
+                    <div class="text-sm text-green-600">Online</div>
+                </li>
+                <li class="p-3 rounded-lg border bg-white shadow-sm">
+                    <div class="font-medium">Canon Pixma</div>
+                    <div class="text-sm text-red-600">Offline</div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Bot Status -->
+        <section class="mb-6">
+            <h2 class="text-xl font-semibold mb-3">🤖 Bot Status</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- WhatsApp Channel -->
+                <div class="bg-white p-3 rounded-lg shadow-sm border">
+                    <div class="flex items-center gap-3">
+                        <h3 class="font-medium">WhatsApp</h3>
+                        <span id="wa-status"
+                            class="text-xs px-2 py-1 rounded-full bg-gray-300 text-gray-800">Disabled</span>
+                        <div class="flex gap-2 ml-auto">
+                            <button id="wa-start"
+                                class="px-3 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700">Start</button>
+                            <button id="wa-stop"
+                                class="px-3 py-1 text-xs bg-red-600 text-white rounded hover:bg-red-700">Stop</button>
+                            <button id="wa-restart"
+                                class="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700">Restart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telegram Channel -->
+                <div class="bg-white p-3 rounded-lg shadow-sm border">
+                    <div class="flex items-center gap-3">
+                        <h3 class="font-medium">Telegram</h3>
+                        <span id="tele-status"
+                            class="text-xs px-2 py-1 rounded-full bg-gray-300 text-gray-800">Disabled</span>
+                        <div class="flex gap-2 ml-auto">
+                            <button id="tele-start"
+                                class="px-3 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700">Start</button>
+                            <button id="tele-stop"
+                                class="px-3 py-1 text-xs bg-red-600 text-white rounded hover:bg-red-700">Stop</button>
+                            <button id="tele-restart"
+                                class="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700">Restart</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Logs -->
+        <section>
+            <h2 class="text-xl font-semibold mb-3">📜 Logs</h2>
+            <pre id="log"
+                class="bg-gray-900 text-green-400 p-3 rounded-lg h-64 overflow-y-auto text-xs shadow-inner">[Logs akan tampil di sini...]</pre>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
